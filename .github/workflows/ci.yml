@@ -1,0 +1,44 @@
+
+name: My First CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Welcome message
+        run: echo "Welcome to my DevOps project"
+
+      - name: Check working directory
+        run: pwd
+
+      - name: List project files
+        run: ls -la
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Verify README file
+        run: test -f README.md
+
+      - name: Test completed
+        run: echo "Testing completed successfully"
+
